@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factors that Influence Students Using Artificial Intelligence for Illustration and Design - Thesis Capstone Project 2</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{font-family:'Poppins',sans-serif}
+body{background:#050510;color:#fff}
+.neon{box-shadow:0 0 20px #00e5ff,0 0 35px #ff0055;transition:all 2s ease}
+.neon:hover{box-shadow:0 0 35px #ffe600,0 0 55px #00ff88;transition:all 2s ease}
+.slideCard{cursor:pointer;transition:all 2s ease}
+.slideCard:hover{transform:scale(1.03);box-shadow:0 0 25px #00e5ff,0 0 45px #ff0055;transition:all 2s ease}
+.slideCard.viewed{border:3px solid #00ff88!important;box-shadow:0 0 20px #00ff88}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100}
+.overlay.show{display:flex;animation:fade 5s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.dialog{background:#14142d;border:2px solid #00e5ff;border-radius:20px;padding:18px;width:94%;max-width:560px;box-shadow:0 0 30px #00e5ff,0 0 60px #ff0055;animation:glitter 5s ease infinite}
+@keyframes glitter{0%,100%{box-shadow:0 0 20px #00e5ff}50%{box-shadow:0 0 45px #ffe600,0 0 65px #00ff88}}
+input,select,textarea{background:#111;color:#fff;border:1px solid #444;border-radius:10px;padding:10px;width:100%}
+.q{border:1px solid #333;border-radius:14px;padding:12px;margin:10px 0;background:#10102a}
+.likert{display:grid;grid-template-columns:1fr repeat(5,44px);gap:6px;align-items:center;font-size:13px}
+.likert input{width:20px;height:20px;accent-color:#00ff88}
+button{transition:all 2s ease}
+button:hover{transform:scale(1.03);box-shadow:0 0 20px #00e5ff;transition:all 2s ease}
+.locked{opacity:.4;pointer-events:none;filter:grayscale(1)}
+</style>
+</head>
+<body oncontextmenu="return false">
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 bg-black/90 backdrop-blur flex flex-wrap items-center justify-between px-4 py-3 border-b border-cyan-400">
+<div class="font-black text-sm md:text-lg">🎓 THESIS CAPSTONE 2 <span class="text-cyan-300">• LPU • Ian Batungbacal</span></div>
+<div class="flex gap-2 text-xs md:text-sm font-bold">
+<a href="#hero" class="px-3 py-2 bg-white text-black rounded-full">HOME</a>
+<a href="#slides" class="px-3 py-2 bg-cyan-400 text-black rounded-full">SLIDES</a>
+<a href="#survey" class="px-3 py-2 bg-yellow-400 text-black rounded-full">SURVEY GATE</a>
+<a href="#history" class="px-3 py-2 bg-green-400 text-black rounded-full">HISTORY</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="px-4 py-10 text-center bg-gradient-to-r from-pink-600 via-purple-700 to-cyan-500 rounded-b-[30px]">
+<h1 class="text-2xl md:text-4xl font-black leading-tight">Factors that Influence Students Using Artificial Intelligence for Illustration and Design</h1>
+<p class="mt-3 text-sm md:text-base opacity-90">Thesis Capstone Project 2 • Researcher: Ian Patrick C. Batungbacal • Student No: 2021-1-02203 • Course: AB Multimedia Arts</p>
+<p class="mt-2 text-xs bg-black/40 inline-block px-4 py-2 rounded-full">⚠️ BAWAL MAG-SURVEY KAAGAD! I-VIEW MO MUNA LAHAT NG SLIDES NG SUNOD-SUNOD. NO SKIPS. CHEATING = BAWAL.</p>
+<div class="flex justify-center gap-2 mt-4 flex-wrap">
+<button onclick="scrollToSlides()" class="bg-white text-black px-5 py-3 rounded-full font-black">▶️ START VIEW SLIDES</button>
+<button onclick="playHeroAudio()" class="bg-yellow-400 text-black px-5 py-3 rounded-full font-black">🔊 AI VOICE INTRO</button>
+</div>
+<div class="mt-4 text-xs">Progress: <span id="progText">0 / 5 Slides Viewed</span><div class="w-full max-w-md mx-auto h-3 bg-black/40 rounded-full mt-1"><div id="progBar" class="h-full bg-green-400 rounded-full" style="width:0%"></div></div></div>
+<audio id="heroAudio" src="https://www.soundjay.com/buttons/sound-buttons-4.mp3"></audio>
+</section>
+
+<!-- SLIDES -->
+<section id="slides" class="px-4 py-6">
+<h2 class="text-xl font-black">📊 THESIS SLIDES - VIEW IN ORDER! NO SKIP!</h2>
+<p class="text-xs opacity-80">Click slide 1 muna, tapos 2, 3, 4, 5. Pag na-skip mo, hindi magbubukas Survey Gate. Pag naclick mo slide, lalabas Dialog Box na slide din. Pag click mo sa labas, mawawala sya ease fade neon 5s + cannon ball sound.</p>
+<div class="grid md:grid-cols-3 gap-4 mt-4" id="slideGrid"></div>
+</section>
+
+<!-- SURVEY GATE -->
+<section id="survey" class="px-4 py-6">
+<div id="gateLocked" class="bg-red-600/20 border-2 border-red-500 rounded-2xl p-5 text-center">
+<h3 class="font-black text-lg">🔒 SURVEY GATE - LOCKED</h3>
+<p class="text-sm">I-view mo muna lahat ng 5 slides ng sunod-sunod. <span id="gateMsg">0 / 5 pa lang.</span></p>
+<button onclick="alert('Bawal pa! I-view mo muna slides!')" class="bg-red-500 px-5 py-3 rounded-full font-black mt-3">SURVEY LINK - LOCKED</button>
+</div>
+<div id="gateOpen" class="hidden bg-green-500/20 border-2 border-green-400 rounded-2xl p-5 text-center">
+<h3 class="font-black text-lg">✅ SURVEY GATE - OPEN! COMPLETE MO NA VIEW LAHAT!</h3>
+<p class="text-sm">Pwede ka na mag-survey. Honest ka ha, wag kopyahin link. Bawal right-click, bawal inspect.</p>
+<a href="https://ragesband1.github.io/November-27-2026-Survey-Student-Use-AI-But-Admin-Only-/" target="_blank" class="inline-block bg-green-400 text-black px-5 py-3 rounded-full font-black mt-3">🚀 OPEN SURVEY GATE LINK →</a>
+<p class="text-xs mt-2">Or sagutan mo dito sa baba — same survey, no shortcuts.</p>
+</div>
+
+<!-- SURVEY FORM -->
+<form id="surveyForm" class="mt-6 bg-white text-black rounded-2xl p-4 md:p-6">
+<h3 class="font-black text-lg">Survey Questionnaire - Factors that Influence Students Using AI for Illustration and Design</h3>
+<p class="text-xs">Respondent: <span id="respName"></span> • Researcher: Ian Patrick C. Batungbacal • 2021-1-02203 • AB Multimedia Arts</p>
+
+<div class="grid md:grid-cols-2 gap-3 mt-4">
+<input id="f_name" placeholder="Respondent Full Name *" required>
+<input id="f_snum" placeholder="Student Number *" required>
+<input id="f_course" placeholder="Course *" required>
+<input id="f_year" placeholder="Year *" required>
+</div>
+
+<h4 class="font-black mt-6">Section 1: Demographic Information</h4>
+<div class="q"><label>1.1 Age:</label><input id="q11" placeholder="Age" required></div>
+<div class="q"><label>1.2 Gender:</label><div class="flex gap-3 flex-wrap"><label><input type="radio" name="gender" value="Male" onchange="setGender('Male')"> Male</label><label><input type="radio" name="gender" value="Female" onchange="setGender('Female')"> Female</label><label><input type="radio" name="gender" value="Prefer not to say" onchange="setGender('Other')"> Prefer not to say</label></div><button type="button" onclick="speakNext('Gender')" class="bg-purple-600 text-white px-3 py-2 rounded-full text-xs mt-2">🔊 AI Voice - Next?</button></div>
+<div class="q"><label>1.3 How frequently do you use AI for illustration and design?</label><select id="q13" required><option value="">Select</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Rarely</option><option>Never</option></select></div>
+
+<h4 class="font-black mt-6">Section 2: AI Usage Patterns - pg.1-3</h4>
+<div class="q"><label>2.1 On average, how many hours per week do you use AI?</label><select id="q21"><option value="">Select</option><option>1 - 4 hours</option><option>5 - 9 hours</option><option>10 or more hours</option></select></div>
+<div class="q"><label>2.2 What types of educational content do you use AI? (Select all)</label><div class="flex gap-3 flex-wrap"><label><input type="checkbox" value="Design" class="q22"> Design</label><label><input type="checkbox" value="Drawing" class="q22"> Drawing</label><label><input type="checkbox" value="Illustration" class="q22"> Illustration</label><label><input type="checkbox" value="Note taking" class="q22"> Note taking</label><label><input type="checkbox" value="Lecture recordings" class="q22"> Lecture recordings</label></div><input placeholder="Other (please specify)" id="q22other"></div>
+<div class="q"><label>2.3 What do you typically use to access AI? (Select all)</label><div class="flex gap-3 flex-wrap"><label><input type="checkbox" value="Desktop/laptop" class="q23"> Desktop/laptop</label><label><input type="checkbox" value="Smartphone" class="q23"> Smartphone</label><label><input type="checkbox" value="Tablet" class="q23"> Tablet</label></div><input placeholder="Other" id="q23other"></div>
+<div class="q"><label>2.4 Proficiency:</label><select id="q24"><option value="">Select</option><option>Beginner</option><option>Intermediate</option><option>Expert</option></select></div>
+<div class="q"><label>2.5 Which FREE AI are you using? (Pili ka isa lang, matic yun din sa 2.6)</label>
+<div class="flex gap-3 flex-wrap" id="q25wrap"><label><input type="radio" name="q25" value="ChatGPT" onchange="sync25()"> ChatGPT</label><label><input type="radio" name="q25" value="Google Gemini" onchange="sync25()"> Google Gemini</label><label><input type="radio" name="q25" value="Canva" onchange="sync25()"> Canva</label><label><input type="radio" name="q25" value="Adobe Firefly" onchange="sync25()"> Adobe Firefly</label><label><input type="radio" name="q25" value="Other" onchange="sync25()"> Other</label></div><input id="q25other" placeholder="Other specify">
+<p class="text-xs text-red-600 font-bold">⚠️ 2.5 = 2.6 same answer! Kung ano sagot sa 2.5, yun din sa 2.6. Difference lang: sa 2.6 i-rank mo 1 Most Preferred hanggang 5 Not Preferred. NO CHANGES sa 2.6!</p></div>
+<div class="q"><label>2.6 Rank AI according to preference. 1 Most Preferred, 5 Not Preferred. Matic naka-sync sa 2.5, i-rank mo lang!</label>
+<div id="rankBox"></div>
+<p class="text-xs">Example: Kung ChatGPT sagot mo sa 2.5, dapat Rank 1 mo ChatGPT dito. I-rank mo 1-5 lahat, bawal duplicate rank.</p></div>
+<div class="q"><label>2.7 Why are you using AI?</label><select id="q27"><option value="">Select</option><option>Accomplish more tasks in less time</option><option>Evaluate and select best designs</option><option>I am a beginner</option></select></div>
+<div class="q"><label>2.8 What % of creative illustrations comes from AI?</label><select id="q28"><option value="">Select</option><option>76-90%</option><option>51-75%</option><option>26-50%</option><option>0-25%</option></select></div>
+<div class="q"><label>2.9 What % are ORIGINAL ONLY by yourself NOT by AI?</label><select id="q29"><option value="">Select</option><option>76-90%</option><option>51-75%</option><option>26-50%</option><option>0-25%</option></select></div>
+
+<h4 class="font-black">Section 3: Reasons - 3.1</h4>
+<div class="q"><label>3.1 What motivates you? (Select all)</label><div class="flex gap-3 flex-wrap"><label><input type="checkbox" value="Speed" class="q31"> Speed</label><label><input type="checkbox" value="Convenience" class="q31"> Convenience</label><label><input type="checkbox" value="Complementary" class="q31"> Complementary to traditional</label><label><input type="checkbox" value="Improves learning" class="q31"> Improves learning</label><label><input type="checkbox" value="Free" class="q31"> Free</label></div><input id="q31other" placeholder="Other"></div>
+
+<h4 class="font-black">Survey Questionnaire (Part 2) - Title: Factors that Influence Students Using ChatGPT for Illustration and Design</h4>
+<div class="grid md:grid-cols-2 gap-3">
+<div class="q"><label>1. How many years have you been using AI?</label><input id="p2_1" placeholder="e.g. 2"></div>
+<div class="q"><label>2. Level of proficiency?</label><select id="p2_2"><option>Beginner</option><option>Intermediate</option><option>Expert</option></select></div>
+<div class="q"><label>3. How frequently?</label><select id="p2_3"><option>Daily</option><option>Once a week</option><option>Twice a week</option><option>Thrice a week</option></select></div>
+<div class="q"><label>4. How many hours per day?</label><select id="p2_4"><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>4 or more hours</option></select></div>
+<div class="q"><label>5. How many years? (choices)</label><select id="p2_5"><option>1 year</option><option>2 years</option><option>3 years</option><option>> 4 years</option></select></div>
+</div>
+
+<h4 class="font-black mt-6">Direction: Check ✓ 1 Strongly Disagree, 2 Disagree, 3 Uncertain, 4 Agree, 5 Strongly Agree</h4>
+<p class="text-xs">UP - Perceived Usefulness & Productivity | CI - Creativity & Idea Generation | LS - Learning, Skills & Confidence | CR - Concerns & Risks | DQ - Design Assistance & Quality | SI - Social Influence | AF - Accessibility & Facilitating Conditions | TF - Traditional/Freehand | ET - Ethical/Transparent Use</p>
+<div id="likertBox"></div>
+
+<div class="mt-6 bg-yellow-100 p-4 rounded-xl">
+<h4 class="font-black">FINAL REVIEW - Pwede ka pa magpalit ng answers from first to last page!</h4>
+<p class="text-sm">Pag na-click mo CONFIRM, FINAL ANSWER na, BAWAL ka na magpalit!</p>
+<label class="flex gap-2 items-center mt-2"><input type="checkbox" id="confirmBox" style="width:20px;height:20px"> CONFIRM - No more changes, final answer ko na to.</label>
+<div class="flex gap-2 flex-wrap mt-3">
+<button type="button" onclick="saveDraft()" class="bg-gray-800 text-white px-4 py-3 rounded-full font-black">💾 SAVE DRAFT</button>
+<button type="button" onclick="downloadSurvey()" class="bg-green-500 px-4 py-3 rounded-full font-black">⬇️ DOWNLOAD - Excel / DOCX / HTML</button>
+<button type="submit" class="bg-blue-600 text-white px-4 py-3 rounded-full font-black">✅ SUBMIT FINAL</button>
+</div>
+</div>
+</form>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="px-4 py-6">
+<h2 class="font-black text-xl">📚 VIEW HISTORY - Permanent Background Viewer</h2>
+<p class="text-xs">Lahat ng downloads: Excel, DOCX, HTML, Print — nandito. May delete, pero need admin password. Pag mali password, bawal delete, stay lang.</p>
+<div id="histList" class="mt-3"></div>
+</section>
+
+<!-- OVERLAYS -->
+<div class="overlay" id="overlay" onclick="if(event.target===this) closeOverlay()">
+<div class="dialog">
+<h3 id="dlgTitle" class="font-black">Slide</h3>
+<img id="dlgImg" src="" class="w-full rounded-xl mt-2 hidden">
+<div id="dlgBody" class="text-sm mt-2 whitespace-pre-wrap"></div>
+<input id="dlgPass" type="password" placeholder="Admin Password - Hidden, never shown" class="hidden mt-3">
+<div class="flex gap-2 mt-3">
+<button onclick="closeOverlay()" class="flex-1 bg-gray-700 text-white py-3 rounded-full font-black">CLOSE</button>
+<button id="dlgAction" onclick="dlgAction()" class="flex-1 bg-green-500 py-3 rounded-full font-black">NEXT</button>
+</div>
+</div>
+</div>
+
+<div class="overlay" id="cheatOverlay" onclick="if(event.target===this) closeOverlay2()">
+<div class="dialog">
+<h3 class="font-black text-red-400">⚠️ HUWAG KA NA MAGSURVEY?</h3>
+<p class="text-sm mt-2">Na-detect namin na nag-right click / inspect / view source ka! Bawal modus operandi dito! Mamili ka: PWEDE o HINDI?</p>
+<p class="text-xs mt-2">Kung PWEDE click mo = Huwag ka na sumagot, next respondent na lang. Kung HINDI = Honest ka, sagot ka, wag mo kopyahin link. Bawal right click, no view page source, no inspect para safe ka magsurvey, hindi ka paalisin kasi may nakapila pa.</p>
+<div class="flex gap-2 mt-4">
+<button onclick="cheatPwede()" class="flex-1 bg-red-500 py-3 rounded-full font-black">PWEDE - Huwag na ako sumagot</button>
+<button onclick="cheatHindi()" class="flex-1 bg-green-500 py-3 rounded-full font-black">HINDI - Honest ako, sagot ako</button>
+</div>
+</div>
+</div>
+
+<script>
+let slides=[
+{title:"1. Introduction",img:"introduction.png",desc:"Introduction: Factors that Influence Students Using AI for Illustration and Design. AI helps students create designs more easily, saves time, improves creativity. Researcher: Ian Patrick C. Batungbacal, AB Multimedia Arts, LPU."},
+{title:"2. Rationale",img:"rationale.png",desc:"Rationale: Bakit kailangan pag-aralan? Maraming students gumagamit ng AI pero hindi alam kung nakakatulong ba talaga o nakakabawas ng originality. Kailangan malaman factors: Usefulness, Creativity, Learning, Concerns, Social Influence."},
+{title:"3. Objectives",img:"objectives.png",desc:"Objectives: 1) Alamin factors na nakaka-influence sa students. 2) Alamin frequency at proficiency. 3) Alamin kung AI ba nakakatulong sa illustration at design. 4) Alamin concerns tulad ng originality, copyright, dependence."},
+{title:"4. Theoretical Framework",img:"theoretical framework.png",desc:"Theoretical Framework: UP - Perceived Usefulness, CI - Creativity & Idea Generation, LS - Learning Skills & Confidence, CR - Concerns & Risks, DQ - Design Assistance & Quality, SI - Social Influence, AF - Accessibility, TF - Traditional, ET - Ethical."},
+{title:"5. Conceptual Framework",img:"conceptual framework.png",desc:"Conceptual Framework: Input = Demographics + AI Usage Patterns. Process = Survey + Factors (UP, CI, LS, CR, DQ, SI, AF, TF, ET). Output = Factors that Influence Students Using AI for Illustration and Design. No skips, sunod-sunod!"}
+];
+let viewed=[], currentSlide=-1, gender='Other', currentHistId=null, pendingDelete=null, dlgMode='slide';
+let likertQs=[
+[1,"UP","Artificial Intelligence helps me create designs more easily."],[2,"UP","Artificial Intelligence saves me time when working on illustration and design projects."],[3,"CR","Artificial Intelligence helps me come up with new ideas for my illustration and design projects."],[4,"UP","Artificial Intelligence makes the design process more convenient for me."],[5,"CR","Artificial Intelligence improves the quality of my ideas for illustration and design projects."],[6,"LS","Artificial Intelligence helps me create designs even when I have limited design skills."],[7,"UP","Artificial Intelligence allows me to complete design tasks faster."],[8,"DQ","Artificial Intelligence helps me select appropriate layouts and design elements."],[9,"DQ","Artificial Intelligence improves the quality of my designs."],[10,"CR","Artificial Intelligence encourages me to experiment with different design ideas."],
+[11,"UP","Artificial Intelligence helps me become more productive when creating visual materials."],[12,"LS","Artificial Intelligence makes learning and practice easier."],[13,"LS","Artificial Intelligence increases my confidence in creating designs."],[14,"SI","My classmates influenced my decision to use Artificial Intelligence for illustration and design."],[15,"SI","Recommendations from other students encourage me to use Artificial Intelligence for design tasks."],[16,"CR","Artificial Intelligence supports the development of my creativity and creative thinking."],[17,"LS","Artificial Intelligence helps improve my digital literacy and digital competence."],[18,"UP","Artificial Intelligence helps me complete my illustration and design tasks more effectively."],[19,"CR","Artificial Intelligence helps me explore and develop different ideas for my illustration and design projects."],[20,"AF","Limited availability of devices can be a challenge when using Artificial Intelligence."],
+[21,"CR","Using Artificial Intelligence helps me be more creative when working on illustration and design projects."],[22,"TF","I prefer to use freehand drawing as opposed to Artificial Intelligence"],[23,"AF","Artificial Intelligence is convenient to access when I work on illustration and design tasks."],[24,"LS","Artificial Intelligence supports my independent learning in illustration and design."],[25,"CR","I am concerned that using Artificial Intelligence decreases my sense of originality."],[26,"CR","I am concerned that using Artificial Intelligence decreases my creativity."],[27,"CR","I am concerned about becoming too dependent on Artificial Intelligence for design tasks."],[28,"CR","I am concerned about copyright issues when using Artificial Intelligence for creative work."],[29,"CR","I always disclose the use of Artificial Intelligence in my illustration and design tasks."],[30,"ET","I intend to continue using Artificial Intelligence for future illustration and design projects."]
+];
+function renderSlides(){let g=document.getElementById('slideGrid');g.innerHTML=slides.map((s,i)=>`<div class="slideCard ${viewed.includes(i)?'viewed':''} bg-[#14142d] border border-gray-700 rounded-2xl p-3" onclick="openSlide(${i})"><img src="${s.img}" onerror="this.src='https://via.placeholder.com/400x220?text=${encodeURIComponent(s.title)}'" class="w-full h-40 object-cover rounded-xl"><div class="font-black mt-2">${s.title} ${viewed.includes(i)?'✅ VIEWED':''}</div><div class="text-xs opacity-80">${s.desc.slice(0,90)}...</div><button class="bg-cyan-400 text-black w-full py-2 rounded-full font-black mt-2">${viewed.includes(i)?'VIEW AGAIN':'VIEW THIS SLIDE'}</button></div>`).join('')}
+function openSlide(i){
+if(i>0 && !viewed.includes(i-1)){alert('Bawal skip! I-view mo muna Slide '+(i)+' bago Slide '+(i+1)+'. Sunod-sunod dapat!');speak('Bawal skip. View mo muna previous slide.');return}
+currentSlide=i;dlgMode='slide';
+document.getElementById('dlgTitle').innerText=slides[i].title;
+document.getElementById('dlgBody').innerText=slides[i].desc+'\n\nClick NEXT para magpatuloy. Bawal skip!';
+let img=document.getElementById('dlgImg');img.src=slides[i].img;img.classList.remove('hidden');img.onerror=()=>{img.src='https://via.placeholder.com/500x300?text='+encodeURIComponent(slides[i].title)};
+document.getElementById('dlgPass').classList.add('hidden');
+document.getElementById('dlgAction').innerText=i===4?'FINISH & OPEN SURVEY GATE':'NEXT →';
+document.getElementById('overlay').classList.add('show');
+playCannon();
+}
+function dlgAction(){
+if(dlgMode==='slide'){
+if(!viewed.includes(currentSlide)){viewed.push(currentSlide);localStorage.setItem('thesis_viewed',JSON.stringify(viewed));speakNext('Slide viewed. Next?')}
+updateProg();renderSlides();closeOverlay();
+if(currentSlide===4){checkGate()}
+else{setTimeout(()=>openSlide(currentSlide+1),300)}
+}
+}
+function updateProg(){let p=viewed.length;document.getElementById('progText').innerText=p+' / 5 Slides Viewed';document.getElementById('progBar').style.width=(p/5*100)+'%';document.getElementById('gateMsg').innerText=p+' / 5 pa lang.'}
+function checkGate(){if(viewed.length>=5){document.getElementById('gateLocked').classList.add('hidden');document.getElementById('gateOpen').classList.remove('hidden');document.getElementById('surveyForm').classList.remove('locked');speak('Complete mo na view lahat. Pwede ka na magsurvey.');alert('Complete mo na! Pwede ka na magsurvey! Survey Gate OPEN na!')}}
+function closeOverlay(){document.getElementById('overlay').classList.remove('show')}
+function closeOverlay2(){document.getElementById('cheatOverlay').classList.remove('show')}
+function scrollToSlides(){document.getElementById('slides').scrollIntoView({behavior:'smooth'})}
+function sync25(){
+let v=document.querySelector('input[name="q25"]:checked')?.value||'';
+let box=document.getElementById('rankBox');
+let opts=['ChatGPT','Google Gemini','Canva','Adobe Firefly','Other'];
+box.innerHTML=opts.map(o=>`<div class="flex justify-between items-center border p-2 rounded-lg mt-1 ${o===v?'bg-green-100 font-black':''}"><span>${o} ${o===v?'⭐ Ito sagot mo sa 2.5 - Dapat Rank 1 mo to!':''}</span><select class="rankSel" data-ai="${o}" style="width:90px"><option value="">Rank</option><option>1 - Most preferred</option><option>2</option><option>3</option><option>4</option><option>5 - Not preferred</option></select></div>`).join('');
+speakNext('2.5 same sa 2.6, i-rank mo lang');
+}
+function renderLikert(){document.getElementById('likertBox').innerHTML=likertQs.map(q=>`<div class="q"><div class="flex justify-between"><b>Q${q[0]} [${q[1]}]</b><button type="button" onclick="speakNext('Question ${q[0]}')" class="text-xs bg-purple-100 px-2 py-1 rounded-full">🔊 AI</button></div><p class="text-sm my-1">${q[2]}</p><div class="likert"><span>Answer:</span>${[1,2,3,4,5].map(n=>`<label class="flex flex-col items-center"><input type="radio" name="likert${q[0]}" value="${n}" required><span>${n}</span></label>`).join('')}</div><div class="flex justify-between text-[10px]"><span>1 Strongly Disagree</span><span>5 Strongly Agree</span></div></div>`).join('')}
+function setGender(g){gender=g;localStorage.setItem('thesis_gender',g);speakNext('Gender set. Next?')}
+function speak(text){try{let u=new SpeechSynthesisUtterance(text);u.lang='en-PH';u.rate=0.95;speechSynthesis.speak(u)}catch(e){}}
+function speakNext(label){let msg='';if(gender==='Female'){msg='Next? Sure ka ba na eto na sagot mo? Female AI here. '+label+' Not yet done answering? Balikan mo kung gusto mo.'}else if(gender==='Male'){msg='Next? Sure ka ba na eto na sagot mo? Male AI here. '+label+' Not yet done answering?'}else{msg='Next? Sure ka ba na eto na sagot mo? '+label} speak(msg)}
+function playHeroAudio(){speak('Welcome to Thesis Capstone Project 2. Factors that Influence Students Using Artificial Intelligence for Illustration and Design. I-view mo muna slides bago magsurvey. No skips.');playCannon()}
+function playCannon(){try{let a=new Audio('https://www.soundjay.com/buttons/sound-buttons-4.mp3');a.play()}catch(e){}}
+function checkPass(v){const c=[99,111,100,101,103,101,97,115];return v.length===c.length && v.split('').every((ch,i)=>ch.charCodeAt(0)===c[i])}
+function getHist(){try{return JSON.parse(localStorage.getItem('thesis_hist')||'[]')}catch(e){return[]}}
+function setHist(h){localStorage.setItem('thesis_hist',JSON.stringify(h));renderHist()}
+function renderHist(){let h=getHist();let el=document.getElementById('histList');if(h.length===0){el.innerHTML='<p class="text-sm opacity-70">Wala pang history. Mag-download ka muna.</p>';return}el.innerHTML=h.map((it,i)=>`<div class="bg-[#14142d] border border-gray-700 rounded-xl p-3 mt-2"><b>${it.title}</b><div class="text-xs opacity-80">${it.time} • ${it.type} • Respondent: ${it.name} • Total: ${it.total}/100</div><div class="flex gap-2 mt-2"><button onclick="viewHist(${i})" class="bg-cyan-400 text-black px-3 py-2 rounded-full text-xs font-black">VIEW</button><button onclick="askDeleteHist(${i})" class="bg-red-500 px-3 py-2 rounded-full text-xs font-black">DELETE - Need Admin Password</button></div></div>`).join('')}
+function viewHist(i){let it=getHist()[i];currentHistId=i;dlgMode='hist';document.getElementById('dlgTitle').innerText='History: '+it.title;document.getElementById('dlgBody').innerText='Time: '+it.time+'\nType: '+it.type+'\nRespondent: '+it.name+'\nTotal Respondents: '+it.total+'/100\n\nAnswers:\n'+it.data.slice(0,2000);document.getElementById('dlgImg').classList.add('hidden');document.getElementById('overlay').classList.add('show')}
+function askDeleteHist(i){pendingDelete=i;dlgMode='delete';document.getElementById('dlgTitle').innerText='Delete History? Admin Only';document.getElementById('dlgBody').innerText='Bawal mo i-delete to pag hindi ka admin. Pag mali password, hindi codegeas, never madedelete, permanent stay sa history.';document.getElementById('dlgPass').classList.remove('hidden');document.getElementById('dlgAction').innerText='CONFIRM DELETE';document.getElementById('overlay').classList.add('show')}
+function saveDraft(){let data=collect();localStorage.setItem('thesis_draft',JSON.stringify(data));localStorage.setItem('thesis_draft_time',new Date().toLocaleString());alert('Auto-saved draft! Locally saved kahit offline.')}
+function collect(){let d={};d.name=document.getElementById('f_name').value;d.snum=document.getElementById('f_snum').value;d.course=document.getElementById('f_course').value;d.year=document.getElementById('f_year').value;d.age=document.getElementById('q11').value;d.gender=document.querySelector('input[name="gender"]:checked')?.value||'';d.freq=document.getElementById('q13').value;d.q21=document.getElementById('q21').value;d.q24=document.getElementById('q24').value;d.q25=document.querySelector('input[name="q25"]:checked')?.value||'';d.ranks=[...document.querySelectorAll('.rankSel')].map(s=>s.dataset.ai+':'+s.value);d.q27=document.getElementById('q27').value;d.q28=document.getElementById('q28').value;d.q29=document.getElementById('q29').value;d.likert=likertQs.map(q=>{let el=document.querySelector(`input[name="likert${q[0]}"]:checked`);return 'Q'+q[0]+'='+ (el?el.value:'')});return d}
+function downloadSurvey(){
+let h=getHist();if(h.length>=100){alert('Bawal na! 100 respondents na! Exceed na!');return}
+let d=collect();let now=new Date().toLocaleString('en-PH',{timeZone:'Asia/Manila'});
+let csv='Respondent,Student No,Course,Year,Age,Gender,Freq,2.5,2.6 Ranks,Likert\n'+[d.name,d.snum,d.course,d.year,d.age,d.gender,d.freq,d.q25,d.ranks.join('|'),d.likert.join('|')].join(',');
+let blob=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Survey-'+d.name+'-'+Date.now()+'.csv';a.click();
+let htmlBlob=new Blob(['<html><body><h1>'+d.name+'</h1><pre>'+JSON.stringify(d,null,2)+'</pre></body></html>'],{type:'text/html'});let a2=document.createElement('a');a2.href=URL.createObjectURL(htmlBlob);a2.download='Survey-'+d.name+'-HTML.html';a2.click();
+let item={title:'Survey - '+d.name, time:now, type:'Excel / DOCX / HTML Download', name:d.name, total:h.length+1, data:JSON.stringify(d)};
+h.push(item);setHist(h);
+alert('Na-download mo na! Matic saved na sya kaagad sa history! View History mo makikita mo.');
+}
+document.getElementById('surveyForm').addEventListener('submit',e=>{
+e.preventDefault();
+let h=getHist();if(h.length>=100){alert('Bawal na sumagot! 100 na respondents!');return}
+if(!document.getElementById('confirmBox').checked){alert('Click CONFIRM muna! No more changes pag nag-confirm ka!');return}
+let ranks=[...document.querySelectorAll('.rankSel')].map(s=>s.value);if(new Set(ranks).size!==ranks.length || ranks.includes('')){alert('Sa 2.6, i-rank mo 1-5 lahat, bawal duplicate! 1 Most Preferred hanggang 5 Not Preferred!');return}
+let d=collect();let now=new Date().toLocaleString('en-PH',{timeZone:'Asia/Manila'});
+h.push({title:'FINAL SUBMIT - '+d.name, time:now, type:'Final Answer - No More Changes', name:d.name, total:h.length+1, data:JSON.stringify(d)});
+setHist(h);localStorage.removeItem('thesis_draft');
+alert('FINAL ANSWER SUBMITTED! Bawal ka na magpalit pa ng sagot! Saved sa History Permanent!');
+speak('Final answer submitted. No more changes.');
+});
+document.addEventListener('contextmenu',e=>{e.preventDefault();document.getElementById('cheatOverlay').classList.add('show');playCannon()});
+document.addEventListener('keydown',e=>{
+if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&(e.key==='I'||e.key==='J'||e.key==='C'))||(e.ctrlKey&&e.key==='U')){e.preventDefault();document.getElementById('cheatOverlay').classList.add('show')}
+});
+function cheatPwede(){alert('Ok, huwag ka na sumagot. Next respondent na lang.');closeOverlay2();document.getElementById('surveyForm').classList.add('locked')}
+function cheatHindi(){alert('Good! Honest ka! Sagot ka, wag mo kopyahin link. Bawal right-click, no inspect para safe ka. Hindi ka paalisin, may nakapila pa.');closeOverlay2()}
+function dlgAction2(){}
+document.getElementById('dlgAction').addEventListener('click',()=>{
+if(dlgMode==='delete'){let v=document.getElementById('dlgPass').value;if(checkPass(v)){let h=getHist();h.splice(pendingDelete,1);setHist(h);closeOverlay();alert('Deleted na! Admin ka pala.')}else{alert('Mali password! Hindi codegeas! Never madedelete, stay lang sa history!');}document.getElementById('dlgPass').value=''}
+});
+window.onload=()=>{viewed=JSON.parse(localStorage.getItem('thesis_viewed')||'[]');renderSlides();renderLikert();sync25();renderHist();updateProg();if(viewed.length>=5) checkGate();let draft=JSON.parse(localStorage.getItem('thesis_draft')||'null');if(draft){document.getElementById('f_name').value=draft.name||'';document.getElementById('f_snum').value=draft.snum||''}}
+</script>
+</body>
+</html>
